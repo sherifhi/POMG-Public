@@ -117,7 +117,8 @@ class InMemoryLicenseRepository implements ILicenseRepository {
   }
 
   async findById(licenseId: string): Promise<LicenseRecord | null> {
-    for (const record of this.records.values()) {
+    const allRecords = Array.from(this.records.values());
+    for (const record of allRecords) {
       if (record.licenseId === licenseId) {
         return record;
       }
